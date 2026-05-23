@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ─── Brand Color — change this ONE variable to repaint everything ─── */
+  --primary-color: #008fe2;
+  --primary-hover: #0079c2;
+  --primary-light: rgba(0, 143, 226, 0.10);
+  --primary-shadow: rgba(0, 143, 226, 0.25);
+
+  /* ─── Neutrals ─── */
+  --bg-color: #f4f8fb;
+  --card-bg: #FFFFFF;
+  --text-main: #1a1a2e;
+  --text-muted: #8A8A9A;
+  --danger-color: #EF4444;
+  --success-color: #22C55E;
+  --border-color: #EAEAEA;
+
+  /* ─── Shadows ─── */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px var(--primary-shadow);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.10);
+
+  /* ─── Radii ─── */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 100px;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #dde8f0;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App shell ──────────────────────────────────────────────────────── */
+.app-container {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 60px rgba(0,0,0,0.15);
+}
+
+/* Full-page panel — sits on the blue header */
+.page {
+  padding: 24px;
+  padding-bottom: 100px;
+  animation: fadeIn 0.3s ease;
+}
+
+/* White rounded panel on top of the colored header */
+.page-white {
+  background-color: var(--card-bg);
+  border-radius: 32px 32px 0 0;
+  padding: 28px 24px 100px 24px;
+  min-height: calc(100vh - 120px);
+  box-shadow: 0 -6px 30px rgba(0,0,0,0.06);
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────── */
+h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
+h2 { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+h4 { font-size: 15px; font-weight: 600; }
+
+p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+/* ─── Header (blue strip) ────────────────────────────────────────────── */
+.header {
+  background-color: var(--primary-color);
+  padding: 20px 24px 48px 24px; /* extra bottom so page-white overlaps */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header h2 { margin: 0; color: white; font-size: 22px; }
+.header p  { color: rgba(255,255,255,0.7); margin: 0; font-size: 13px; }
+
+.header-btn {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.2s;
+}
+.header-btn:hover { background: rgba(255,255,255,0.35); }
+
+/* ─── Login-specific full page ───────────────────────────────────────── */
+.login-page {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.login-hero {
+  flex: 1;
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  position: relative;
+}
+
+.login-hero h1 { color: white; font-size: 36px; letter-spacing: -0.5px; }
+.login-hero p  { color: rgba(255,255,255,0.75); text-align: center; font-size: 15px; margin: 0; }
+
+.login-hero-emoji {
+  font-size: 72px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+}
+
+.login-form-panel {
+  background: white;
+  border-radius: 32px 32px 0 0;
+  padding: 32px 24px 48px;
+  margin-top: -32px;
+}
+
+/* ─── Forms ──────────────────────────────────────────────────────────── */
+.form-group { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+  background-color: #F5F5F7;
+  color: var(--text-main);
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  background-color: white;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s, background 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 6px 20px var(--primary-shadow);
+}
+.btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+  box-shadow: 0 6px 20px rgba(239,68,68,0.25);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: white;
+  box-shadow: 0 6px 20px rgba(34,197,94,0.25);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-ghost {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  border: none;
+}
+
+/* ─── Cards ───────────────────────────────────────────────────────────── */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+.card-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Bottom Navigation ───────────────────────────────────────────────── */
+.bottom-nav-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 16px 28px;
+  border-top: 1px solid var(--border-color);
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 56px;
+}
+
+.nav-item.active {
+  color: var(--primary-color);
+}
+
+.nav-item.active svg { stroke: var(--primary-color); }
+
+/* ─── Badges ──────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-blue   { background: var(--primary-light); color: var(--primary-color); }
+.badge-green  { background: rgba(34,197,94,0.10); color: var(--success-color); }
+.badge-red    { background: rgba(239,68,68,0.10); color: var(--danger-color); }
+.badge-gray   { background: #F0F0F2; color: var(--text-muted); }
+
+/* ─── Modal overlay ───────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: white;
+  border-radius: 32px 32px 0 0;
+  padding: 32px 24px 48px;
+  width: 100%;
+  max-width: 430px;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────── */
+.flex           { display: flex; }
+.flex-col       { display: flex; flex-direction: column; }
+.items-center   { align-items: center; }
+.justify-between{ justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-2  { gap: 8px; }
+.gap-3  { gap: 12px; }
+.gap-4  { gap: 16px; }
+.mt-2   { margin-top: 8px; }
+.mt-4   { margin-top: 16px; }
+.mb-2   { margin-bottom: 8px; }
+.mb-4   { margin-bottom: 16px; }
+.text-center    { text-align: center; }
+.w-full { width: 100%; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.qr-wrap {
+  background: white;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Icon button ─────────────────────────────────────────────────────── */
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  color: var(--text-main);
+}
+.icon-btn:hover { background: #F0F0F2; }
+
+/* ─── Emoji picker grid ───────────────────────────────────────────────── */
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.emoji-option {
+  font-size: 28px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: #F5F5F7;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.emoji-option.selected {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.emoji-option:hover { background: var(--primary-light); }
